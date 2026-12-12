@@ -8,15 +8,14 @@ Gem::Specification.new do |spec|
   spec.authors = ["Yaroslav Shmarov"]
   spec.email = ["yashm@outlook.com"]
 
-  spec.summary = "A SAML identity provider for development and tests that signs real assertions."
+  spec.summary = "Test SAML single sign-on with signed responses and test certificates."
   spec.description = <<~DESCRIPTION
-    Test SAML single sign-on against the real protocol instead of OmniAuth's
-    test mode. MockSamlIdp mints genuinely signed SAML responses from a
-    throwaway keypair, so your service provider's validation of signature,
-    digest, audience, conditions, destination and InResponseTo actually runs.
-    Every part of the response can be overridden to produce the malformed
-    input your negative tests need. Refuses to run outside development and
-    test. In production use at EthicsPortal.
+    Generate signed SAML 2.0 responses for the same callback your application
+    uses for single sign-on. Run service-provider tests for signature,
+    audience, destination, expiry, request ID, and certificate rotation.
+    Generate IdP metadata and use throwaway keys in Rails or plain Ruby.
+    Intended for development and test environments. Extracted from
+    EthicsPortal's SAML test suite.
   DESCRIPTION
   spec.homepage = "https://github.com/yshmarov/mock_saml_idp"
   spec.license = "MIT"
@@ -29,7 +28,7 @@ Gem::Specification.new do |spec|
   spec.metadata["bug_tracker_uri"] = "#{spec.homepage}/issues"
   spec.metadata["rubygems_mfa_required"] = "true"
 
-  spec.files = Dir["lib/**/*", "CHANGELOG.md", "MIT-LICENSE", "README.md"]
+  spec.files = Dir["lib/**/*", "CHANGELOG.md", "MIT-LICENSE", "README.md", "SECURITY.md"]
   spec.require_paths = ["lib"]
 
   spec.add_dependency "base64"
